@@ -10,7 +10,7 @@ build them step by step.
 
 ## Preview
 
-> Add a screenshot or GIF of the game here when you're ready.
+> ![T-Rex Runner Preview](game-preview.png)
 
 ## What the game does
 
