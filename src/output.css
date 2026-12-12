@@ -1,4 +1,5 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -7,8 +8,12 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-white: #fff;
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
+    --animate-cactus: cactus 1.4s linear infinite;
   }
 }
 @layer base {
@@ -159,4 +164,175 @@
     display: none !important;
   }
 }
-@layer utilities;
+@layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .relative {
+    position: relative;
+  }
+  .right-0 {
+    right: 0px;
+  }
+  .right-\[-60px\] {
+    right: -60px;
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .h-\[70px\] {
+    height: 70px;
+  }
+  .h-\[170px\] {
+    height: 170px;
+  }
+  .h-dvh {
+    height: 100dvh;
+  }
+  .w-\[60px\] {
+    width: 60px;
+  }
+  .w-\[550px\] {
+    width: 550px;
+  }
+  .animate-cactus {
+    animation: var(--animate-cactus);
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .bg-\[\#202124\] {
+    background-color: #202124;
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .after\:block::after {
+    content: var(--tw-content);
+    display: block;
+  }
+  .after\:h-\[2px\]::after {
+    content: var(--tw-content);
+    height: 2px;
+  }
+  .after\:w-full::after {
+    content: var(--tw-content);
+    width: 100%;
+  }
+  .after\:bg-white::after {
+    content: var(--tw-content);
+    background-color: var(--color-white);
+  }
+}
+.game-message {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.sprite {
+  display: block;
+  background-image: url(../assets/images/Retro\ Dino\ Sprite\ Sheet.png);
+  background-repeat: no-repeat;
+  background-size: 709.6px 354.8px;
+}
+.dino {
+  width: 92px;
+  height: 79.2px;
+  background-position: -281.2px -28px;
+}
+.dino-run {
+  width: 96.4px;
+  height: 82.4px;
+  animation: dinoRun 0.2s steps(1, end) infinite;
+}
+.dino-jump {
+  width: 94px;
+  height: 78.8px;
+  background-position: -413.6px -15.2px;
+  animation: dinoJump 0.7s linear;
+}
+.dino-idle {
+  animation: none;
+  background-position: -281.2px -28px;
+}
+.dino-crash {
+  width: 142.8px;
+  height: 50.8px;
+  background-position: -545.2px -56.4px;
+}
+.message-game {
+  animation: message 1s infinite linear;
+}
+@keyframes message {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes dinoJump {
+  0% {
+    bottom: 0;
+  }
+  50% {
+    bottom: 160px;
+  }
+  100% {
+    bottom: 0;
+  }
+}
+@keyframes dinoRun {
+  0%, 49.99% {
+    background-position: -32px -24px;
+  }
+  50%, 100% {
+    background-position: -156px -22.8px;
+  }
+}
+@property --tw-content {
+  syntax: "*";
+  initial-value: "";
+  inherits: false;
+}
+@keyframes cactus {
+  0% {
+    right: -60px;
+  }
+  100% {
+    right: 100%;
+  }
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-content: "";
+    }
+  }
+}

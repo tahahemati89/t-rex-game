@@ -1,1 +1,112 @@
 @import "tailwindcss";
+
+.game-message {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* تصویر کلّی */
+
+.sprite {
+    display: block;
+    background-image: url(../assets/images/Retro\ Dino\ Sprite\ Sheet.png);
+    background-repeat: no-repeat;
+    background-size: 709.6px 354.8px;
+}
+
+/* تنظیمات دایناسور */
+.dino {
+    width: 92px;
+    height: 79.2px;
+    background-position: -281.2px -28px;
+}
+
+/* دویدن */
+.dino-run {
+    width: 96.4px;
+    height: 82.4px;
+    animation: dinoRun 0.2s steps(1, end) infinite;
+}
+
+/* پرش */
+.dino-jump {
+    width: 94px;
+    height: 78.8px;
+    background-position: -413.6px -15.2px;
+    animation: dinoJump 0.7s linear;
+}
+
+/* ایستادن */
+.dino-idle {
+    animation: none;
+    background-position: -281.2px -28px;
+}
+
+/* برخورد با مانع */
+.dino-crash {
+    width: 142.8px;
+    height: 50.8px;
+    background-position: -545.2px -56.4px;
+}
+
+.message-game {
+    animation: message 1s infinite linear;
+}
+
+/* Keyframes */
+
+@keyframes message {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes dinoJump {
+    0% {
+        bottom: 0;
+    }
+
+    50% {
+        bottom: 160px;
+    }
+
+    100% {
+        bottom: 0;
+    }
+}
+
+@keyframes dinoRun {
+
+    0%,
+    49.99% {
+        background-position: -32px -24px;
+    }
+
+    50%,
+    100% {
+        background-position: -156px -22.8px;
+    }
+}
+
+@theme {
+    --animate-cactus: cactus 1.4s linear infinite;
+
+    @keyframes cactus {
+        0% {
+            right: -60px;
+        }
+
+        100% {
+            right: 100%;
+        }
+    }
+
+}
